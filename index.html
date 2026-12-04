@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ลงทะเบียน The 1st BTU Implant Meeting</title>
+<meta name="description" content="Mastering Implant Complexity: Digital Precision with Esthetic Excellence · วันเสาร์ที่ 20 มีนาคม 2570 · โรงแรมแกรนด์ เซนเตอร์ พอยต์ ลุมพินี">
+<meta property="og:title" content="ลงทะเบียน The 1st BTU Implant Meeting">
+<meta property="og:description" content="วันเสาร์ที่ 20 มีนาคม 2570 · โรงแรมแกรนด์ เซนเตอร์ พอยต์ ลุมพินี · กรอกข้อมูล โอนเงิน แนบสลิป ขอใบเสร็จ ครบในลิงก์เดียว">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;color:#45454d;background:#fff}
+.l{text-align:center;padding:24px}
+.s{width:40px;height:40px;margin:0 auto 14px;border:4px solid #eee;border-top-color:#e3241b;border-radius:50%;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+a{color:#e3241b}
+</style>
+</head>
+<body>
+<div class="l" id="l"><div class="s"></div>กำลังโหลดหน้าลงทะเบียน…</div>
+<script>
+var EXEC = 'https://script.google.com/macros/s/AKfycbylE-3o_45ERs_XFL2FBcGWYJfbLS87ZvgLeGP0j1su8MMmmNBnIN9kUnxxamQy7e3oqQ/exec';
+function fail() {
+  document.getElementById('l').innerHTML = 'โหลดหน้าลงทะเบียนไม่สำเร็จ<br><br><a href="' + location.href + '">ลองใหม่</a> หรือ <a href="' + EXEC + '">เปิดลิงก์สำรอง</a>';
+}
+fetch(EXEC + '?api=page')
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(function (html) {
+    if (html.indexOf("const API='';") < 0) throw new Error('bad page');
+    html = html.replace("const API='';", "const API='" + EXEC + "';");
+    document.open(); document.write(html); document.close();
+  })
+  .catch(fail);
+</script>
+</body>
+</html>
